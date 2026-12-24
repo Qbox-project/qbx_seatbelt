@@ -7,15 +7,20 @@ local minSpeeds = {
     harness = config.harness.minSpeed / speedMultiplier
 }
 
+local audioBank = 'audiodirectory/seatbelt_sounds'
+
 -- Functions
 local function playBuckleSound(seatbelt)
-    qbx.loadAudioBank('audiodirectory/seatbelt_sounds')
-    qbx.playAudio({
-        audioName = seatbelt and 'carbuckle' or 'carunbuckle',
-        audioRef = 'seatbelt_soundset',
-        source = cache.ped
-    })
-    ReleaseNamedScriptAudioBank('audiodirectory/seatbelt_sounds')
+    CreateThread(function()
+        if pcall(lib.requestAudioBank, audioBank, 2000) then
+            qbx.playAudio({
+                audioName = seatbelt and 'carbuckle' or 'carunbuckle',
+                audioRef = 'seatbelt_soundset',
+                source = cache.ped
+            })
+        end
+        ReleaseNamedScriptAudioBank(audioBank)
+    end)
 end
 
 local function toggleSeatbelt()
