@@ -16,7 +16,7 @@ local function playBuckleSound(seatbelt)
             qbx.playAudio({
                 audioName = seatbelt and 'carbuckle' or 'carunbuckle',
                 audioRef = 'seatbelt_soundset',
-                source = cache.ped
+                audioSource = cache.ped
             })
         end
         ReleaseNamedScriptAudioBank(audioBank)
