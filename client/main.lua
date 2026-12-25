@@ -100,9 +100,10 @@ RegisterNetEvent('qbx_seatbelt:client:UseHarness', function(ItemData)
         return
     end
 
-    local class = GetVehicleClass(cache.vehicle)
+    local vehicle = cache.vehicle
+    local class = GetVehicleClass(vehicle)
 
-    if not cache.vehicle or class == 8 or class == 13 or class == 14 then
+    if not vehicle or class == 8 or class == 13 or class == 14 then
         exports.qbx_core:Notify(locale('notify.notInCar'), 'error')
         return
     end
@@ -118,6 +119,18 @@ RegisterNetEvent('qbx_seatbelt:client:UseHarness', function(ItemData)
                 combat = true
             }
         }) then
+            if playerState.harness then return end
+
+            if cache.vehicle ~= vehicle then
+                exports.qbx_core:Notify(locale('notify.notInCar'), 'error')
+                return
+            end
+
+            if playerState.seatbelt then
+                exports.qbx_core:Notify(locale('error.seatbelton'), 'error')
+                return
+            end
+
             TriggerServerEvent('qbx_seatbelt:server:equip', ItemData.slot)
             toggleHarness()
         end
